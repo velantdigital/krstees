@@ -1219,6 +1219,36 @@
     </div>
   </section>
 
+  <!-- SWEATSHIRTS: pink Mean One crewneck and black pixel tree hoodie, $15 each -->
+  <section class="card" id="sweatshirts">
+    <h2>Holiday Sweatshirts</h2>
+    <p class="sub">Two ready-to-order designs, $15 each. Pick a size and how many you want. Sales tax is added at checkout.</p>
+    <div class="product-grid" id="sweatshirtGrid">
+      <div class="product-card">
+        <div class="thumb thumb-single"><img src="images/custom/mean-one-pink-front.jpg" alt="Pale pink crewneck sweatshirt with THE MEAN ONE lettering above a grumpy yeti skiing" loading="lazy" style="width:100%;object-fit:contain;"></div>
+        <div class="pinfo">
+          <h3>The Mean One Pink Sweatshirt</h3>
+          <p style="margin:0;font-size:.8rem;color:#666;">Pale pink crewneck. Vintage-style THE MEAN ONE lettering with our original grumpy yeti skier. Front print.</p>
+          <p style="margin:0;font-size:.8rem;color:#666;">Sizes: Youth S&ndash;XL</p>
+          <div class="row2"><div class="field" style="margin-bottom:0;"><label for="meanOneSize">Size</label><select id="meanOneSize"><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Youth XL</option></select></div><div class="field" style="margin-bottom:0;"><label for="meanOneQty">Qty</label><input type="number" id="meanOneQty" min="1" max="99" value="1"></div></div>
+          <div class="price">$15.00</div>
+          <button type="button" class="btn block" id="meanOneAdd">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="thumb thumb-pair"><img src="images/custom/pixel-tree-black-front.jpg" alt="Black hoodie with a small pixel art holiday tree on the chest" loading="lazy"><img src="images/custom/pixel-tree-black-back.jpg" alt="Black hoodie with a large pixel art holiday tree on the back" loading="lazy"></div>
+        <div class="pinfo">
+          <h3>Pixel Tree Black Hoodie</h3>
+          <p style="margin:0;font-size:.8rem;color:#666;">Black hooded sweatshirt. Original pixel art holiday tree: small on the chest, big on the back.</p>
+          <p style="margin:0;font-size:.8rem;color:#666;">Sizes: Youth S&ndash;XL</p>
+          <div class="row2"><div class="field" style="margin-bottom:0;"><label for="pixelTreeSize">Size</label><select id="pixelTreeSize"><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Youth XL</option></select></div><div class="field" style="margin-bottom:0;"><label for="pixelTreeQty">Qty</label><input type="number" id="pixelTreeQty" min="1" max="99" value="1"></div></div>
+          <div class="price">$15.00</div>
+          <button type="button" class="btn block" id="pixelTreeAdd">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CUSTOM ORDER FORM -->
   <section class="card" id="order-form">
     <h2><span class="step-pill">1</span>Or tell us what you need — fully custom</h2>
@@ -1399,7 +1429,7 @@ const NV_SALES_TAX_RATE = 0.08375;
 // date: reload once to pick up the new one, and if it is still stale after that,
 // refuse to render the checkout buttons rather than take a wrong-amount payment.
 // Bump SITE_BUILD_ID and version.json together on every deploy that changes money.
-const SITE_BUILD_ID = '2026-10-28-redesign-drip-v32';
+const SITE_BUILD_ID = '2026-12-16-sweatshirts';
 let siteBuildStale = false;
 
 function showStaleNotice(){
@@ -2849,6 +2879,52 @@ const DRIP_PRICE = 25;
   });
 })();
 
+// Holiday sweatshirts on the Custom tab: $15 each, any quantity, tax added in the cart total
+const SWEATSHIRT_PRICE = 15;
+const SWEATSHIRTS = {
+  meanOne: {
+    sizeId: 'meanOneSize', qtyId: 'meanOneQty', addId: 'meanOneAdd',
+    key: 'sweatshirt-mean-one-pink', name: 'The Mean One Pink Sweatshirt',
+    variantLabel: 'Pink crewneck', color: 'Pale Pink', logo: 'The Mean One + yeti skier',
+    placement: 'Front, centered', backText: '', img: 'images/custom/mean-one-pink-front.jpg'
+  },
+  pixelTree: {
+    sizeId: 'pixelTreeSize', qtyId: 'pixelTreeQty', addId: 'pixelTreeAdd',
+    key: 'sweatshirt-pixel-tree-black', name: 'Pixel Tree Black Hoodie',
+    variantLabel: 'Black hoodie', color: 'Black', logo: 'Pixel holiday tree',
+    placement: 'Small left chest + large back', backText: 'Pixel tree', img: 'images/custom/pixel-tree-black-back.jpg'
+  }
+};
+Object.values(SWEATSHIRTS).forEach(item => {
+  const addBtn = document.getElementById(item.addId);
+  if (!addBtn) return;
+  addBtn.addEventListener('click', () => {
+    const size = document.getElementById(item.sizeId).value;
+    const qty = Math.min(99, Math.max(1, parseInt(document.getElementById(item.qtyId).value || '1', 10) || 1));
+    const key = `${item.key}|${size}`;
+    const existing = cart.find(l => l.key === key);
+    if (existing) existing.qty += qty;
+    else cart.push({
+      key,
+      name: item.name,
+      variantLabel: item.variantLabel,
+      size,
+      number: '',
+      qty,
+      price: SWEATSHIRT_PRICE,
+      fit: 'Youth',
+      sizeOnly: size.replace(/^Youth /, ''),
+      color: item.color,
+      logo: item.logo,
+      placement: item.placement,
+      backText: item.backText,
+      img: new URL(item.img, location.href).href
+    });
+    renderCart();
+    document.getElementById('cartSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 // Tab switching — Softball/Baseball, Soccer, School, Custom Printing
 document.getElementById('tabBar').addEventListener('click', (e) => {
   const btn = e.target.closest('.tab-btn');
@@ -2873,7 +2949,7 @@ document.getElementById('tabBar').addEventListener('click', (e) => {
 
 // Deep links from the marketing pages: /order.html#customize-tee opens the right tab first
 (() => {
-  const tabFor = {'customize-jersey':'softball','customize-tee':'softball','customize-perf':'softball','customize-perf-womens':'softball','customize-perf-youth':'softball','customize-buttersoft':'softball','customize-wolves-perf':'soccer','customize-wolves-buttersoft':'soccer','kinder50':'school','drip100':'school','order-form':'custom'};
+  const tabFor = {'customize-jersey':'softball','customize-tee':'softball','customize-perf':'softball','customize-perf-womens':'softball','customize-perf-youth':'softball','customize-buttersoft':'softball','customize-wolves-perf':'soccer','customize-wolves-buttersoft':'soccer','kinder50':'school','drip100':'school','order-form':'custom','sweatshirts':'custom'};
   const id = decodeURIComponent(location.hash.slice(1));
   const tab = tabFor[id];
   if (!tab) return;
