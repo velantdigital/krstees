@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Checkout | KRS Tees</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.paypal.com/sdk/js?client-id=BAACoIJgsUQtvi5RyCH09TJaWfQK8znOmPCBamtAXzozbuGz0P4JHJkVLjLx-wQgbngI7sSDDTjRnUB_Us&currency=USD&enable-funding=venmo"></script>
+<style>
+  :root{--ink:#161616;--coral:#E8735A;--coral-dark:#D65F47;--cream:#FFF9F0;--line:rgba(22,22,22,0.14);--ok:#2E7D4F;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;}
+  header.top{background:rgba(251,248,243,.97);border-bottom:1px solid #E5DED3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;min-height:64px;}
+  header.top a{color:#141414;text-decoration:none;}
+  .brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;letter-spacing:.28em;display:flex;align-items:center;gap:8px;}
+  .back{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;}
+  main{max-width:760px;margin:0 auto;padding:22px 16px 60px;}
+  h1{font-size:1.6rem;margin:6px 0 4px;}
+  .sub{margin:0 0 18px;color:#555;font-size:.92rem;}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;}
+  .prod{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;}
+  .pics{display:flex;gap:6px;}
+  .pics img{flex:1 1 0;min-width:0;width:100%;border-radius:10px;border:1px solid var(--line);background:#f6f2ea;display:block;}
+  .pics img:only-child{max-width:260px;}
+  .prod h2{font-size:1.05rem;margin:0 0 2px;}
+  .price{font-weight:700;color:var(--coral-dark);margin:0 0 8px;}
+  .sizes{display:grid;gap:8px;}
+  .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .srow .lbl{font-weight:600;font-size:.95rem;}
+  .step{display:flex;align-items:center;gap:0;}
+  .step button{width:42px;height:42px;border:1.5px solid var(--line);background:#fffdf9;font-size:1.3rem;font-weight:700;cursor:pointer;color:var(--ink);}
+  .step button:first-child{border-radius:10px 0 0 10px;}
+  .step button:last-child{border-radius:0 10px 10px 0;}
+  .step button:active{background:#f1e9da;}
+  .step .q{width:48px;height:42px;display:flex;align-items:center;justify-content:center;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);font-weight:700;background:#fff;}
+  .srow.on .q{background:#FFF1E6;color:var(--coral-dark);}
+  .totals .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.95rem;}
+  .totals .grand{border-top:1.5px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700;font-size:1.15rem;}
+  .items{margin:0 0 10px;padding:0;list-style:none;font-size:.9rem;color:#444;}
+  .items li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;}
+  .items li span:last-child{white-space:nowrap;}
+  .pp{max-width:420px;margin:16px auto 0;}
+  .hint{display:block;text-align:center;margin-top:10px;font-size:.78rem;color:#666;}
+  .empty-msg{text-align:center;color:#666;font-size:.92rem;margin:10px 0 0;}
+  #banner{display:none;background:#E9F6EE;border:1.5px solid var(--ok);color:#1d5a37;border-radius:12px;padding:14px;margin-bottom:16px;font-weight:600;text-align:center;}
+  #banner.err{background:#FDECE8;border-color:var(--coral-dark);color:#8a2f1d;}
+  footer{text-align:center;font-size:.8rem;color:#666;padding:10px 16px 30px;}
+  footer a{color:#666;}
+  @media(max-width:520px){.prod{grid-template-columns:1fr;}}
+  @media(min-width:521px){.pics{flex-direction:column;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="images/logo/krs-monogram-black.svg" alt="" style="height:1.3em;width:auto;"> KRS TEES</a>
+  <a class="back" href="/order.html#sweatshirts">Full details</a>
+</header>
+
+<main>
+  <h1>Quick Checkout</h1>
+  <p class="sub">Tap + to choose your sizes, then pay. Sales tax is added automatically.</p>
+  <div id="banner" role="status"></div>
+
+  <section class="card prod" id="p-meanOne">
+    <div class="pics"><img src="images/custom/mean-one-pink-front.jpg" alt="Pale pink crewneck sweatshirt with THE MEAN ONE lettering above a grumpy yeti skiing"></div>
+    <div>
+      <h2>The Mean One Pink Sweatshirt</h2>
+      <p class="price">$15.00 each</p>
+      <div class="sizes" data-product="meanOne"></div>
+    </div>
+  </section>
+
+  <section class="card prod" id="p-pixelTree">
+    <div class="pics"><img src="images/custom/pixel-tree-black-front.jpg" alt="Black hoodie with a small pixel art holiday tree on the chest"><img src="images/custom/pixel-tree-black-back.jpg" alt="Black hoodie with a large pixel art holiday tree on the back"></div>
+    <div>
+      <h2>Pixel Tree Black Hoodie</h2>
+      <p class="price">$15.00 each</p>
+      <div class="sizes" data-product="pixelTree"></div>
+    </div>
+  </section>
+
+  <section class="card totals" id="summary">
+    <ul class="items" id="items"></ul>
+    <div class="row"><span>Subtotal</span><span id="sub">$0.00</span></div>
+    <div class="row"><span>Sales Tax (Clark County, NV &middot; 8.375%)</span><span id="tax">$0.00</span></div>
+    <div class="row grand"><span>Total</span><span id="total">$0.00</span></div>
+    <p class="empty-msg" id="emptyMsg">Choose at least one size above to check out.</p>
+    <div class="pp">
+      <div id="paypal-button-container"></div>
+      <div id="venmo-button-container" style="margin-top:8px;"></div>
+      <span class="hint">Secure checkout with PayPal, Venmo or card. No shipping, nothing else to fill out.</span>
+    </div>
+  </section>
+</main>
+
+<footer>Questions? <a href="mailto:orders@krstees.com">orders@krstees.com</a> &middot; &copy; <span id="year"></span> KRS Tees</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const ORDER_HUB_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyvLwW-y9bShLzicPcQ5qlEu9i07FAoqz7gwtTi9cfpLrYaikr5THdzXotH1nxjNQwyFg/exec";
+const ORDER_HUB_KEY = "uQJbJAM8ECt0GT3eBzManmg2wBOO"; // must match SHARED_SECRET in the Apps Script
+const NV_SALES_TAX_RATE = 0.08375; // Clark County, NV
+const PRICE = 15;
+const MAX_QTY = 99;
+const SIZES = ['Youth S','Youth M','Youth L','Youth XL'];
+
+// Same stale-page guard as order.html. Bump SITE_BUILD_ID and version.json together.
+const SITE_BUILD_ID = '2026-12-17-quick-checkout';
+let siteBuildStale = false;
+
+const PRODUCTS = {
+  meanOne:   { name:'The Mean One Pink Sweatshirt', logo:'The Mean One lettering + original yeti skier', color:'Pale Pink', placement:'Front', img:'images/custom/mean-one-pink-front.jpg' },
+  pixelTree: { name:'Pixel Tree Black Hoodie', logo:'Original pixel art holiday tree', color:'Black', placement:'Small front + large back', img:'images/custom/pixel-tree-black-front.jpg' }
+};
+const qty = {}; // key: product|size -> number
+Object.keys(PRODUCTS).forEach(p => SIZES.forEach(s => { qty[p+'|'+s] = 0; }));
+
+function money(n){ return '$' + n.toFixed(2); }
+
+function showStaleNotice(){
+  const b = document.getElementById('banner');
+  b.className = 'err'; b.style.display = 'block';
+  b.textContent = 'This page is out of date. Please refresh before checking out so your order total is correct.';
+  document.getElementById('paypal-button-container').innerHTML = '';
+  document.getElementById('venmo-button-container').innerHTML = '';
+}
+async function checkSiteBuild(){
+  try {
+    const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (!v || !v.build || v.build === SITE_BUILD_ID) return;
+    let done = false;
+    try { done = sessionStorage.getItem('krsQuickReloaded') === '1'; } catch (e) {}
+    if (!done) { try { sessionStorage.setItem('krsQuickReloaded','1'); } catch (e) {} location.reload(); return; }
+    siteBuildStale = true; showStaleNotice();
+  } catch (e) { /* never block a sale over this */ }
+}
+checkSiteBuild();
+window.addEventListener('pageshow', checkSiteBuild);
+
+function logOrderToHub(payload){
+  if (!ORDER_HUB_WEBHOOK_URL) return;
+  try {
+    fetch(ORDER_HUB_WEBHOOK_URL, { method:'POST', mode:'no-cors', body: JSON.stringify({ key: ORDER_HUB_KEY, ...payload }) }).catch(() => {});
+  } catch (e) {}
+}
+
+// Build the size rows
+document.querySelectorAll('.sizes').forEach(box => {
+  const p = box.dataset.product;
+  SIZES.forEach(s => {
+    const k = p + '|' + s;
+    const row = document.createElement('div');
+    row.className = 'srow'; row.id = 'row-' + p + '-' + s.replace(' ','');
+    row.innerHTML = '<span class="lbl">' + s + '</span>' +
+      '<div class="step"><button type="button" aria-label="Fewer ' + s + '" data-k="' + k + '" data-d="-1">&minus;</button>' +
+      '<span class="q" id="q-' + p + '-' + s.replace(' ','') + '">0</span>' +
+      '<button type="button" aria-label="More ' + s + '" data-k="' + k + '" data-d="1">+</button></div>';
+    box.appendChild(row);
+  });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]');
+  if (!b) return;
+  const k = b.dataset.k;
+  qty[k] = Math.max(0, Math.min(MAX_QTY, qty[k] + parseInt(b.dataset.d, 10)));
+  render();
+});
+
+function lines(){
+  const out = [];
+  Object.keys(PRODUCTS).forEach(p => SIZES.forEach(s => {
+    const q = qty[p+'|'+s];
+    if (q > 0) out.push({ p, size:s, qty:q, price:PRICE, prod:PRODUCTS[p] });
+  }));
+  return out;
+}
+
+let ppBtns = null, vmBtns = null;
+function render(){
+  Object.keys(PRODUCTS).forEach(p => SIZES.forEach(s => {
+    const id = p + '-' + s.replace(' ','');
+    document.getElementById('q-' + id).textContent = qty[p+'|'+s];
+    document.getElementById('row-' + id).classList.toggle('on', qty[p+'|'+s] > 0);
+  }));
+  const L = lines();
+  const subtotal = L.reduce((a,l) => a + l.price * l.qty, 0);
+  const tax = +(subtotal * NV_SALES_TAX_RATE).toFixed(2);
+  const total = +(subtotal + tax).toFixed(2);
+  document.getElementById('items').innerHTML = L.map(l =>
+    '<li><span>' + l.prod.name + ' &middot; ' + l.size.replace(' ','&nbsp;') + '&nbsp;&times;&nbsp;' + l.qty + '</span><span>' + money(l.price * l.qty) + '</span></li>').join('');
+  document.getElementById('sub').textContent = money(subtotal);
+  document.getElementById('tax').textContent = money(tax);
+  document.getElementById('total').textContent = money(total);
+  document.getElementById('emptyMsg').style.display = L.length ? 'none' : 'block';
+  renderButtons(L, subtotal, tax, total);
+}
+
+function renderButtons(L, subtotal, tax, total){
+  const ppBox = document.getElementById('paypal-button-container');
+  const vBox = document.getElementById('venmo-button-container');
+  if (typeof paypal === 'undefined') { ppBox.innerHTML = '<p class="hint">Checkout is loading. If this stays blank, please refresh the page.</p>'; return; }
+  if (ppBtns) { ppBtns.close(); ppBtns = null; }
+  if (vmBtns) { vmBtns.close(); vmBtns = null; }
+  ppBox.innerHTML = ''; vBox.innerHTML = '';
+  if (total <= 0) return;
+  if (siteBuildStale) { showStaleNotice(); return; }
+
+  const cfg = {
+    createOrder: (data, actions) => actions.order.create({ application_context: { shipping_preference: 'NO_SHIPPING' }, purchase_units: [{ amount: { value: total.toFixed(2) } }] }),
+    onApprove: (data, actions) => actions.order.capture().then(details => {
+      const payer = (details && details.payer) || {};
+      const payerName = payer.name ? ((payer.name.given_name || '') + ' ' + (payer.name.surname || '')).trim() : '';
+      const email = payer.email_address || '';
+      const itemsSummary = L.map(l => l.prod.name + ' \u2014 ' + l.size + ' x' + l.qty).join('; ') + ' | Quick Checkout';
+      logOrderToHub({
+        type: 'cart',
+        name: payerName, parentName: payerName, parentMobile: '', parentEmail: email,
+        childName: '', childClass: '', email: email,
+        items: itemsSummary,
+        lineItems: L.map(l => ({
+          product: l.prod.name, logo: l.prod.logo, placement: l.prod.placement, fit: 'Youth',
+          size: l.size.replace('Youth ',''), color: l.prod.color, back: '', note: 'Quick Checkout, no shipping',
+          img: new URL(l.prod.img, location.href).href, qty: l.qty, unitPrice: l.price, lineTotal: +(l.price * l.qty).toFixed(2)
+        })),
+        subtotal: subtotal.toFixed(2), tax: tax.toFixed(2), total: total.toFixed(2),
+        paymentMethod: (data && data.paymentSource === 'venmo') ? 'Venmo' : 'PayPal'
+      });
+      Object.keys(qty).forEach(k => { qty[k] = 0; });
+      render();
+      const b = document.getElementById('banner');
+      b.className = ''; b.style.display = 'block';
+      b.textContent = 'Payment received. Thank you for supporting local! A PayPal receipt is on its way to your email.';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+  };
+  ppBtns = paypal.Buttons({ ...cfg, style: { color:'gold', label:'paypal', height:45 } });
+  ppBtns.render('#paypal-button-container');
+  if (paypal.isFundingEligible && paypal.isFundingEligible(paypal.FUNDING.VENMO)) {
+    vmBtns = paypal.Buttons({ ...cfg, fundingSource: paypal.FUNDING.VENMO, style: { height:45 } });
+    vmBtns.render('#venmo-button-container');
+  }
+}
+render();
+</script>
+</body>
+</html>

@@ -1222,7 +1222,7 @@
   <!-- SWEATSHIRTS: pink Mean One crewneck and black pixel tree hoodie, $15 each -->
   <section class="card" id="sweatshirts">
     <h2>Holiday Sweatshirts</h2>
-    <p class="sub">Two ready-to-order designs, $15 each. Pick a size and how many you want. Sales tax is added at checkout.</p>
+    <p class="sub">Two ready-to-order designs, $15 each. Pick a size and how many you want. Sales tax is added at checkout. <a href="quick-checkout.html" style="font-weight:700;color:var(--coral-dark);">In a hurry? Use Quick Checkout &rarr;</a></p>
     <div class="product-grid" id="sweatshirtGrid">
       <div class="product-card">
         <div class="thumb thumb-single"><img src="images/custom/mean-one-pink-front.jpg" alt="Pale pink crewneck sweatshirt with THE MEAN ONE lettering above a grumpy yeti skiing" loading="lazy" style="width:100%;object-fit:contain;"></div>
@@ -1429,7 +1429,7 @@ const NV_SALES_TAX_RATE = 0.08375;
 // date: reload once to pick up the new one, and if it is still stale after that,
 // refuse to render the checkout buttons rather than take a wrong-amount payment.
 // Bump SITE_BUILD_ID and version.json together on every deploy that changes money.
-const SITE_BUILD_ID = '2026-12-16-sweatshirts';
+const SITE_BUILD_ID = '2026-12-17-quick-checkout';
 let siteBuildStale = false;
 
 function showStaleNotice(){
